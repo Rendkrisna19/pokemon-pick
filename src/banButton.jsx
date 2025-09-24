@@ -10,7 +10,7 @@ function BanCard({position = "left"}) {
         <img 
         src={Ban}
          alt="Ban Img"
-         className='' />
+         className='' />    
 
     </div>
 

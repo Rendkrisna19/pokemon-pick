@@ -1,7 +1,7 @@
 import React from "react";
 import Pattern from "./assets/Pattern.png";
 
-// ==== IMPORT semua gambar Pokémon-mu ====
+// ==== IMPORT gambarmu seperti sebelumnya ====
 import Absol from "./assets/Absol.png";
 import Aegish from "./assets/Aegish.png";
 import Alolan from "./assets/Alolan Ninetales.png";
@@ -60,25 +60,18 @@ import Zacian from "./assets/Pokémon=Zacian.png";
 import Zeraora from "./assets/Pokémon=Zeraora.png";
 import Zoroark from "./assets/Pokémon=Zoroark.png";
 
-// ===================== Card presentational =====================
-
-function PokemonCard({ name, image, bgColor, disabled, pickInfo, onClick }) {
-  const picked = Boolean(pickInfo);
-
+function PokemonCard({ name, image, bgColor, disabled, onClick }) {
   return (
     <button
       type="button"
       onClick={disabled ? undefined : onClick}
-      className={`relative outline-none ${
-        disabled
-          ? "opacity-40 cursor-not-allowed"
-          : "cursor-pointer hover:scale-[1.02] active:scale-[0.99] transition-transform duration-150"
-      }`}
+      className={`relative cursor-pointer outline-none transition-transform duration-150
+                  ${disabled ? "opacity-40 cursor-not-allowed" : "hover:scale-[1.02] active:scale-[0.99]"}`}
       title={name}
     >
       <div className=" inset-0 bg-[#220A3D] pt-[3px] px-[3px] pb-[2px] rounded-[15px] flex flex-col items-center ">
         <div
-          className={`relative flex flex-col items-center justify-center overflow-hidden rounded-t-[10px] h-20 w-20 ${bgColor} group`}
+          className={`relative flex flex-col items-center justify-center   overflow-hidden rounded-t-[10px] h-20 w-20 ${bgColor} group`}
         >
           <img
             src={Pattern}
@@ -88,19 +81,8 @@ function PokemonCard({ name, image, bgColor, disabled, pickInfo, onClick }) {
           <img
             src={image}
             alt={name}
-            className={`relative z-10 object-contain transition-transform duration-150 group-hover:scale-125`}
+            className="relative z-10  object-contain transition-transform duration-150 group-hover:scale-125"
           />
-
-          {/* badge order jika sudah dipick */}
-          {picked && (
-            <span
-              className={`absolute top-1 left-1 px-2 py-[2px] text-[11px] font-bold rounded-md ${
-                pickInfo.side === "left" ? "bg-[#6f59f5] text-white" : "bg-[#f08a4a] text-white"
-              } shadow`}
-            >
-              #{pickInfo.order}
-            </span>
-          )}
         </div>
         <p className="relative z-10 text-white font-bold oxo">{name}</p>
       </div>
@@ -108,10 +90,7 @@ function PokemonCard({ name, image, bgColor, disabled, pickInfo, onClick }) {
   );
 }
 
-// ===================== Grid wrapper =====================
-
-export default function Card({ onPick, picks = [], disabledNames = new Set() }) {
-  // ubah nama jadi string (bukan array) biar gampang dipakai
+export default function PokemonGrid({ onPick, disabledNames }) {
   const pokemons = [
     { name: "Absol", image: Absol, bgColor: "bg-[#29A5E3]" },
     { name: "Aegish", image: Aegish, bgColor: "bg-[#CE5FD3]" },
@@ -120,7 +99,6 @@ export default function Card({ onPick, picks = [], disabledNames = new Set() }) 
     { name: "Balestoise", image: Balestoise, bgColor: "bg-[#ACED5B]" },
     { name: "Blissey", image: Blissey, bgColor: "bg-[#FECC51]" },
     { name: "Buzwole", image: Buzzwole, bgColor: "bg-[#CE5FD3]" },
-
     { name: "Charizad", image: Carizard, bgColor: "bg-[#CE5FD3]" },
     { name: "Cinderace", image: Cinderace, bgColor: "bg-[#F16C38]" },
     { name: "Clefable", image: Clefable, bgColor: "bg-[#FECC51]" },
@@ -128,7 +106,6 @@ export default function Card({ onPick, picks = [], disabledNames = new Set() }) 
     { name: "Cramorant", image: Cramorant, bgColor: "bg-[#F16C38]" },
     { name: "Crustle", image: Crustle, bgColor: "bg-[#ACED5B]" },
     { name: "Decidueye", image: Decidueye, bgColor: "bg-[#F16C38]" },
-
     { name: "Delphox", image: Delphox, bgColor: "bg-[#F16C38]" },
     { name: "Dodrio", image: Dodrio, bgColor: "bg-[#29A5E3]" },
     { name: "Dragapult", image: Dragapult, bgColor: "bg-[#F16C38]" },
@@ -136,7 +113,6 @@ export default function Card({ onPick, picks = [], disabledNames = new Set() }) 
     { name: "Duraludon", image: Duraludon, bgColor: "bg-[#F16C38]" },
     { name: "Eldegoss", image: Eldegoss, bgColor: "bg-[#FECC51]" },
     { name: "Espeon", image: Espeon, bgColor: "bg-[#F16C38]" },
-
     { name: "Garchomp", image: Garchomp, bgColor: "bg-[#CE5FD3]" },
     { name: "Gardevoir", image: Gardevoir, bgColor: "bg-[#F16C38]" },
     { name: "Gengar", image: Gengar, bgColor: "bg-[#29A5E3]" },
@@ -144,7 +120,6 @@ export default function Card({ onPick, picks = [], disabledNames = new Set() }) 
     { name: "Goodra", image: Goodra, bgColor: "bg-[#ACED5B]" },
     { name: "Greedent", image: Greedent, bgColor: "bg-[#ACED5B]" },
     { name: "Greninja", image: Greninja, bgColor: "bg-[#F16C38]" },
-
     { name: "Hoopa", image: Hoopa, bgColor: "bg-[#FECC51]" },
     { name: "Lapras", image: Lapras, bgColor: "bg-[#ACED5B]" },
     { name: "Lucario", image: Lucario, bgColor: "bg-[#CE5FD3]" },
@@ -152,7 +127,6 @@ export default function Card({ onPick, picks = [], disabledNames = new Set() }) 
     { name: "Mamosine", image: Mamosine, bgColor: "bg-[#ACED5B]" },
     { name: "Mew", image: Mew, bgColor: "bg-[#F16C38]" },
     { name: "Mime", image: Mime, bgColor: "bg-[#FECC51]" },
-
     { name: "Pikachu", image: Pikachu, bgColor: "bg-[#F16C38]" },
     { name: "Sableye", image: Sableye, bgColor: "bg-[#FECC51]" },
     { name: "Scizor", image: Scizor, bgColor: "bg-[#CE5FD3]" },
@@ -160,7 +134,6 @@ export default function Card({ onPick, picks = [], disabledNames = new Set() }) 
     { name: "Snorlax", image: Snorlax, bgColor: "bg-[#ACED5B]" },
     { name: "Sylveon", image: Sylveon, bgColor: "bg-[#F16C38]" },
     { name: "TalonFlame", image: TalonFlame, bgColor: "bg-[#29A5E3]" },
-
     { name: "Trevenant", image: Trevenant, bgColor: "bg-[#ACED5B]" },
     { name: "Tsareena", image: Tsareena, bgColor: "bg-[#CE5FD3]" },
     { name: "Tyranitar", image: Tyranitar, bgColor: "bg-[#CE5FD3]" },
@@ -172,29 +145,20 @@ export default function Card({ onPick, picks = [], disabledNames = new Set() }) 
     { name: "Zoroark", image: Zoroark, bgColor: "bg-[#29A5E3]" },
   ];
 
-  // mapping cepat nama -> info pick (order & side)
-  const pickInfoMap = new Map(picks.map(p => [p.name, { order: p.order, side: p.side }]));
-
   return (
     <div className="mt-10 mx-auto h-[540px] overflow-y-auto">
       <div className="grid grid-cols-7 gap-x-2 gap-y-0 justify-center max-w-[650px] mx-auto">
-        {pokemons.map((pokemon, i) => {
-          const disabled = disabledNames?.has(pokemon.name);
-          const pickInfo = pickInfoMap.get(pokemon.name);
-
-          return (
-            <div key={pokemon.name} className={i >= 7 ? "mt-3" : ""}>
-              <PokemonCard
-                name={pokemon.name}
-                image={pokemon.image}
-                bgColor={pokemon.bgColor}
-                disabled={disabled}
-                pickInfo={pickInfo}
-                onClick={() => onPick?.({ name: pokemon.name, image: pokemon.image })}
-              />
-            </div>
-          );
-        })}
+        {pokemons.map((p, i) => (
+          <div key={p.name} className={i >= 7 ? "mt-3" : ""}>
+            <PokemonCard
+              name={p.name}
+              image={p.image}
+              bgColor={p.bgColor}
+              disabled={disabledNames?.has(p.name)}
+              onClick={() => onPick?.({ name: p.name, image: p.image })}
+            />
+          </div>
+        ))}
       </div>
     </div>
   );
